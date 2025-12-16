@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jpf4826"
+dynamic = ["version"]
+description = 'A controller for JPF4826 by jzcet.'
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [{ name = "Elton Chou", email = "plscd748@gmail.com" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = ["pyserial>=3.5"]
+
+[project.urls]
+Documentation = "https://github.com/EltonChou/jpf4826#readme"
+Issues = "https://github.com/EltonChou/jpf4826/issues"
+Source = "https://github.com/EltonChou/jpf4826"
+
+[tool.hatch.version]
+path = "jpf4826/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = ["mypy>=1.0.0"]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:jpf4826 tests}"
+
+[tool.coverage.run]
+source_pkgs = ["jpf4826", "tests"]
+branch = true
+parallel = true
+omit = ["jpf4826/__about__.py"]
+
+[tool.coverage.paths]
+jpf4826 = ["jpf4826"]
+tests = ["tests"]
+
+[tool.coverage.report]
+exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]

@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+
+# vscode
+.vscode/
+
+# Cache
+.mypy_cache
+.pytest_cache
+
+# Coverage report
+.coverage
+
+datasheets/
